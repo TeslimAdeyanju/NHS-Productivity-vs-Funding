@@ -1,0 +1,114 @@
+table fact_productivity
+	lineageTag: 55bcb4c3-5ec7-5e29-a3ed-2cc6345ec415
+
+	column release_id
+		dataType: string
+		isHidden
+		lineageTag: dba89821-ddd6-58af-aa0a-2ec9ce607922
+		summarizeBy: none
+		sourceColumn: release_id
+
+		annotation SummarizationSetBy = User
+
+	column org_code
+		dataType: string
+		isHidden
+		lineageTag: 1de38020-7260-51ef-b24a-d6d61346849f
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67719f45-0f01-5b28-b692-9154d30055a0
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column estimate_status
+		dataType: string
+		lineageTag: fc9486cb-d0d7-553e-ada6-d93610d4392d
+		summarizeBy: none
+		sourceColumn: estimate_status
+
+		annotation SummarizationSetBy = User
+
+	column activity_growth
+		dataType: double
+		isHidden
+		lineageTag: 3519c794-3f4e-5f7a-9810-e6b491d3d4d2
+		summarizeBy: none
+		sourceColumn: activity_growth
+
+		annotation SummarizationSetBy = User
+
+	column resource_growth
+		dataType: double
+		isHidden
+		lineageTag: 151a3c90-6a30-5ffe-baf1-e64ec84587b1
+		summarizeBy: none
+		sourceColumn: resource_growth
+
+		annotation SummarizationSetBy = User
+
+	column productivity_growth
+		dataType: double
+		isHidden
+		lineageTag: 99e1acf5-5cba-54dd-ab6a-7666afb15435
+		summarizeBy: none
+		sourceColumn: productivity_growth
+
+		annotation SummarizationSetBy = User
+
+	column formula_error
+		dataType: double
+		isHidden
+		lineageTag: 3fe1d8e6-f8a4-5d24-afea-3cd4c6290f7a
+		summarizeBy: none
+		sourceColumn: formula_error
+
+		annotation SummarizationSetBy = User
+
+	column resource_growth_group
+		dataType: string
+		lineageTag: 41936851-b3e3-5d46-9730-1293bf4beb08
+		summarizeBy: none
+		sourceColumn: resource_growth_group
+
+		annotation SummarizationSetBy = User
+
+	column is_latest
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4572bc2b-8b3c-56a0-90a1-0cc3e63dcb5a
+		summarizeBy: none
+		sourceColumn: is_latest
+
+		annotation SummarizationSetBy = User
+
+	column is_flagged
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dd0f9318-fbcd-5bde-8554-474b7088c290
+		summarizeBy: none
+		sourceColumn: is_flagged
+
+		annotation SummarizationSetBy = User
+
+	partition fact_productivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_productivity.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"release_id", type text}, {"org_code", type text}, {"month_number", Int64.Type}, {"estimate_status", type text}, {"activity_growth", type number}, {"resource_growth", type number}, {"productivity_growth", type number}, {"formula_error", type number}, {"resource_growth_group", type text}, {"is_latest", Int64.Type}, {"is_flagged", Int64.Type}}, "en-GB")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,206 @@
+org_code,organisation_name,trust_type,sector,region
+G6V2S,North London NHS Foundation Trust,Foundation Trust,Mental Health,London
+R0A,Manchester University NHS Foundation Trust,Foundation Trust,Acute,North West
+R0B,South Tyneside and Sunderland NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+R0D,University Hospitals Dorset NHS Foundation Trust,Foundation Trust,Acute,South West
+R1A,Herefordshire and Worcestershire Health and Care NHS Trust,NHS Trust,Community,Midlands
+R1D,Shropshire Community Health NHS Trust,NHS Trust,Community,Midlands
+R1F,Isle of Wight NHS Trust,NHS Trust,Acute,South East
+R1H,Barts Health NHS Trust,NHS Trust,Acute,London
+R1K,London North West University Healthcare NHS Trust,NHS Trust,Acute,London
+R1L,Essex Partnership University NHS Foundation Trust,Foundation Trust,Mental Health,East of England
+RA2,Royal Surrey NHS Foundation Trust,Foundation Trust,Acute,South East
+RA7,Bristol NHS Foundation Trust,Foundation Trust,Acute,South West
+RA9,Torbay and South Devon NHS Foundation Trust,Foundation Trust,Acute,South West
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RAJ,Mid and South Essex NHS Foundation Trust,Foundation Trust,Acute,East of England
+RAL,Royal Free London NHS Foundation Trust,Foundation Trust,Acute,London
+RAN,Royal National Orthopaedic Hospital NHS Trust,NHS Trust,Specialist,London
+RAS,The Hillingdon Hospitals NHS Foundation Trust,Foundation Trust,Acute,London
+RAT,North East London NHS Foundation Trust,Foundation Trust,Mental Health,London
+RAX,Kingston and Richmond NHS Foundation Trust,Foundation Trust,Acute,London
+RBD,Dorset County Hospital NHS Foundation Trust,Foundation Trust,Acute,South West
+RBK,Walsall Healthcare NHS Trust,NHS Trust,Acute,Midlands
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,Foundation Trust,Acute,North West
+RBN,Mersey and West Lancashire Teaching Hospitals NHS Trust,NHS Trust,Acute,North West
+RBQ,Liverpool Heart and Chest Hospital NHS Foundation Trust,Foundation Trust,Specialist,North West
+RBS,Alder Hey Children's NHS Foundation Trust,Foundation Trust,Specialist,North West
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,Foundation Trust,Acute,North West
+RBV,The Christie NHS Foundation Trust,Foundation Trust,Specialist,North West
+RC9,Bedfordshire Hospitals NHS Foundation Trust,Foundation Trust,Acute,East of England
+RCB,York and Scarborough Teaching Hospitals NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RCD,Harrogate and District NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RCF,Airedale NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RCU,Sheffield Children's NHS Foundation Trust,Foundation Trust,Specialist,North East and Yorkshire
+RCX,The Queen Elizabeth Hospital King's Lynn NHS Foundation Trust,Foundation Trust,Acute,East of England
+RD1,Royal United Hospitals Bath NHS Foundation Trust,Foundation Trust,Acute,South West
+RD8,Milton Keynes University Hospital NHS Foundation Trust,Foundation Trust,Acute,East of England
+RDE,East Suffolk and North Essex NHS Foundation Trust,Foundation Trust,Acute,East of England
+RDR,Sussex Community NHS Foundation Trust,Foundation Trust,Community,South East
+RDU,Frimley Health NHS Foundation Trust,Foundation Trust,Acute,South East
+RDY,Dorset Healthcare University NHS Foundation Trust,Foundation Trust,Mental Health,South West
+REF,Royal Cornwall Hospitals NHS Trust,NHS Trust,Acute,South West
+REM,Liverpool University Hospitals NHS Foundation Trust,Foundation Trust,Acute,North West
+REN,The Clatterbridge Cancer Centre NHS Foundation Trust,Foundation Trust,Specialist,North West
+REP,Liverpool Women's NHS Foundation Trust,Foundation Trust,Specialist,North West
+RET,The Walton Centre NHS Foundation Trust,Foundation Trust,Specialist,North West
+RF4,"Barking, Havering and Redbridge University Hospitals NHS Trust",NHS Trust,Acute,London
+RFF,Barnsley Hospital NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RFR,The Rotherham NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RGD,Leeds and York Partnership NHS Foundation Trust,Foundation Trust,Mental Health,North East and Yorkshire
+RGM,Royal Papworth Hospital NHS Foundation Trust,Foundation Trust,Specialist,East of England
+RGN,North West Anglia NHS Foundation Trust,Foundation Trust,Acute,East of England
+RGP,James Paget University Hospitals NHS Foundation Trust,Foundation Trust,Acute,East of England
+RGR,West Suffolk NHS Foundation Trust,Foundation Trust,Acute,East of England
+RGT,Cambridge University Hospitals NHS Foundation Trust,Foundation Trust,Acute,East of England
+RH5,Somerset NHS Foundation Trust,Foundation Trust,Acute,South West
+RH8,Royal Devon University Healthcare NHS Foundation Trust,Foundation Trust,Acute,South West
+RHA,Nottinghamshire Healthcare NHS Foundation Trust,Foundation Trust,Mental Health,Midlands
+RHM,University Hospital Southampton NHS Foundation Trust,Foundation Trust,Acute,South East
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RHU,Portsmouth Hospitals University NHS Trust,NHS Trust,Acute,South East
+RHW,Royal Berkshire NHS Foundation Trust,Foundation Trust,Acute,South East
+RJ1,Guy's and St Thomas' NHS Foundation Trust,Foundation Trust,Acute,London
+RJ2,Lewisham and Greenwich NHS Trust,NHS Trust,Acute,London
+RJ6,Croydon Health Services NHS Trust,NHS Trust,Acute,London
+RJ7,St George's University Hospitals NHS Foundation Trust,Foundation Trust,Acute,London
+RJ8,Cornwall Partnership NHS Foundation Trust,Foundation Trust,Mental Health,South West
+RJC,South Warwickshire University NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RJE,University Hospitals of North Midlands NHS Trust,NHS Trust,Acute,Midlands
+RJL,Northern Lincolnshire and Goole NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RJN,East Cheshire NHS Trust,NHS Trust,Acute,North West
+RJR,Countess of Chester Hospital NHS Foundation Trust,Foundation Trust,Acute,North West
+RJZ,King's College Hospital NHS Foundation Trust,Foundation Trust,Acute,London
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RK9,University Hospitals Plymouth NHS Trust,NHS Trust,Acute,South West
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,NHS Trust,Acute,Midlands
+RKE,Whittington Health NHS Trust,NHS Trust,Acute,London
+RKL,West London NHS Trust,NHS Trust,Mental Health,London
+RL1,The Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust,Foundation Trust,Specialist,Midlands
+RL4,The Royal Wolverhampton NHS Trust,NHS Trust,Acute,Midlands
+RLQ,Wye Valley NHS Trust,NHS Trust,Acute,Midlands
+RLT,George Eliot Hospital NHS Trust,NHS Trust,Acute,Midlands
+RLY,North Staffordshire Combined Healthcare NHS Trust,NHS Trust,Mental Health,Midlands
+RM1,Norfolk and Norwich University Hospitals NHS Foundation Trust,Foundation Trust,Acute,East of England
+RM3,Northern Care Alliance NHS Foundation Trust,Foundation Trust,Acute,North West
+RMC,Bolton NHS Foundation Trust,Foundation Trust,Acute,North West
+RMP,Tameside and Glossop Integrated Care NHS Foundation Trust,Foundation Trust,Acute,North West
+RMY,Norfolk and Suffolk NHS Foundation Trust,Foundation Trust,Mental Health,East of England
+RN3,Great Western Hospitals NHS Foundation Trust,Foundation Trust,Acute,South West
+RN5,Hampshire Hospitals NHS Foundation Trust,Foundation Trust,Acute,South East
+RN7,Dartford and Gravesham NHS Trust,NHS Trust,Acute,South East
+RNA,The Dudley Group NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RNK,Tavistock and Portman NHS Foundation Trust,Foundation Trust,Mental Health,London
+RNN,North Cumbria Integrated Care NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RNQ,Kettering General Hospital NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RNS,Northampton General Hospital NHS Trust,NHS Trust,Acute,Midlands
+RNU,Oxford Health NHS Foundation Trust,Foundation Trust,Mental Health,South East
+RNZ,Salisbury NHS Foundation Trust,Foundation Trust,Acute,South West
+RP1,Northamptonshire Healthcare NHS Foundation Trust,Foundation Trust,Community,Midlands
+RP4,Great Ormond Street Hospital for Children NHS Foundation Trust,Foundation Trust,Specialist,London
+RP5,Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RP6,Moorfields Eye Hospital NHS Foundation Trust,Foundation Trust,Specialist,London
+RP7,Lincolnshire Partnership NHS Foundation Trust,Foundation Trust,Mental Health,Midlands
+RPA,Medway NHS Foundation Trust,Foundation Trust,Acute,South East
+RPC,Queen Victoria Hospital NHS Foundation Trust,Foundation Trust,Specialist,South East
+RPG,Oxleas NHS Foundation Trust,Foundation Trust,Mental Health,London
+RPY,The Royal Marsden NHS Foundation Trust,Foundation Trust,Specialist,London
+RQ3,Birmingham Women's and Children's NHS Foundation Trust,Foundation Trust,Specialist,Midlands
+RQM,Chelsea and Westminster Hospital NHS Foundation Trust,Foundation Trust,Acute,London
+RQW,The Princess Alexandra Hospital NHS Trust,NHS Trust,Acute,East of England
+RQX,Homerton Healthcare NHS Foundation Trust,Foundation Trust,Acute,London
+RQY,South West London and St George's Mental Health NHS Trust,NHS Trust,Mental Health,London
+RR7,Gateshead Health NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RR8,The Leeds Teaching Hospitals NHS Trust,NHS Trust,Acute,North East and Yorkshire
+RRE,Midlands Partnership University NHS Foundation Trust,Foundation Trust,Mental Health,Midlands
+RRF,"Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust",Foundation Trust,Acute,North West
+RRJ,The Royal Orthopaedic Hospital NHS Foundation Trust,Foundation Trust,Specialist,Midlands
+RRK,University Hospitals Birmingham NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RRU,London Ambulance Service NHS Trust,NHS Trust,Ambulance,London
+RRV,University College London Hospitals NHS Foundation Trust,Foundation Trust,Acute,London
+RT1,Cambridgeshire and Peterborough NHS Foundation Trust,Foundation Trust,Mental Health,East of England
+RT2,Pennine Care NHS Foundation Trust,Foundation Trust,Mental Health,North West
+RT5,Leicestershire Partnership NHS Trust,NHS Trust,Mental Health,Midlands
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RTE,Gloucestershire Hospitals NHS Foundation Trust,Foundation Trust,Acute,South West
+RTF,Northumbria Healthcare NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RTG,University Hospitals of Derby and Burton NHS Foundation Trust,Foundation Trust,Acute,Midlands
+RTH,Oxford University Hospitals NHS Foundation Trust,Foundation Trust,Acute,South East
+RTK,Ashford and St Peter's Hospitals NHS Foundation Trust,Foundation Trust,Acute,South East
+RTP,Surrey and Sussex Healthcare NHS Trust,NHS Trust,Acute,South East
+RTQ,Gloucestershire Health and Care NHS Foundation Trust,Foundation Trust,Community,South West
+RTR,South Tees Hospitals NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RTX,University Hospitals of Morecambe Bay NHS Foundation Trust,Foundation Trust,Acute,North West
+RV3,Central and North West London NHS Foundation Trust,Foundation Trust,Mental Health,London
+RV5,South London and Maudsley NHS Foundation Trust,Foundation Trust,Mental Health,London
+RV9,Humber Teaching NHS Foundation Trust,Foundation Trust,Mental Health,North East and Yorkshire
+RVJ,North Bristol NHS Trust,NHS Trust,Acute,South West
+RVN,Avon and Wiltshire Mental Health Partnership NHS Trust,NHS Trust,Mental Health,South West
+RVR,Epsom and St Helier University Hospitals NHS Trust,NHS Trust,Acute,London
+RVV,East Kent Hospitals University NHS Foundation Trust,Foundation Trust,Acute,South East
+RVW,North Tees and Hartlepool NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RW1,Hampshire and Isle of Wight Healthcare NHS Foundation Trust,Foundation Trust,Mental Health,South East
+RW4,Mersey Care NHS Foundation Trust,Foundation Trust,Mental Health,North West
+RW5,Lancashire and South Cumbria NHS Foundation Trust,Foundation Trust,Mental Health,North West
+RWA,Hull University Teaching Hospitals NHS Trust,NHS Trust,Acute,North East and Yorkshire
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,NHS Trust,Acute,Midlands
+RWE,University Hospitals of Leicester NHS Trust,NHS Trust,Acute,Midlands
+RWF,Maidstone and Tunbridge Wells NHS Trust,NHS Trust,Acute,South East
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,NHS Trust,Acute,East of England
+RWH,East And North Hertfordshire Teaching NHS Trust,NHS Trust,Acute,East of England
+RWJ,Stockport NHS Foundation Trust,Foundation Trust,Acute,North West
+RWK,East London NHS Foundation Trust,Foundation Trust,Mental Health,London
+RWP,Worcestershire Acute Hospitals NHS Trust,NHS Trust,Acute,Midlands
+RWR,Hertfordshire Partnership University NHS Foundation Trust,Foundation Trust,Mental Health,East of England
+RWV,Devon Partnership NHS Trust,NHS Trust,Mental Health,South West
+RWW,North Cheshire and Mersey NHS Foundation Trust,Foundation Trust,Acute,North West
+RWX,Berkshire Healthcare NHS Foundation Trust,Foundation Trust,Mental Health,South East
+RWY,Calderdale and Huddersfield NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RX1,Nottingham University Hospitals NHS Trust,NHS Trust,Acute,Midlands
+RX2,Sussex Partnership NHS Foundation Trust,Foundation Trust,Mental Health,South East
+RX3,"Tees, Esk and Wear Valleys NHS Foundation Trust",Foundation Trust,Mental Health,North East and Yorkshire
+RX4,"Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",Foundation Trust,Mental Health,North East and Yorkshire
+RX6,North East Ambulance Service NHS Foundation Trust,Foundation Trust,Ambulance,North East and Yorkshire
+RX7,North West Ambulance Service NHS Trust,NHS Trust,Ambulance,North West
+RX8,Yorkshire Ambulance Service NHS Trust,NHS Trust,Ambulance,North East and Yorkshire
+RX9,East Midlands Ambulance Service NHS Trust,NHS Trust,Ambulance,Midlands
+RXA,Cheshire and Wirral Partnership NHS Foundation Trust,Foundation Trust,Mental Health,North West
+RXC,East Sussex Healthcare NHS Trust,NHS Trust,Acute,South East
+RXE,Rotherham Doncaster and South Humber NHS Foundation Trust,Foundation Trust,Mental Health,North East and Yorkshire
+RXF,Mid Yorkshire Teaching NHS Trust,NHS Trust,Acute,North East and Yorkshire
+RXG,South West Yorkshire Partnership Teaching NHS Foundation Trust,Foundation Trust,Mental Health,North East and Yorkshire
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,NHS Trust,Acute,Midlands
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,Foundation Trust,Acute,North West
+RXM,Derbyshire Healthcare NHS Foundation Trust,Foundation Trust,Mental Health,Midlands
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,Foundation Trust,Acute,North West
+RXP,County Durham and Darlington NHS Foundation Trust,Foundation Trust,Acute,North East and Yorkshire
+RXQ,Buckinghamshire Healthcare NHS Trust,NHS Trust,Acute,South East
+RXR,East Lancashire Hospitals NHS Trust,NHS Trust,Acute,North West
+RXT,Birmingham and Solihull Mental Health NHS Foundation Trust,Foundation Trust,Mental Health,Midlands
+RXV,Greater Manchester Mental Health NHS Foundation Trust,Foundation Trust,Mental Health,North West
+RXW,The Shrewsbury And Telford Hospital NHS Trust,NHS Trust,Acute,Midlands
+RXX,Surrey and Borders Partnership NHS Foundation Trust,Foundation Trust,Mental Health,South East
+RXY,Kent and Medway Mental Health NHS Trust,NHS Trust,Mental Health,South East
+RY2,Bridgewater Community Healthcare NHS Foundation Trust,Foundation Trust,Community,North West
+RY3,East of England Community Health and Care NHS Trust,NHS Trust,Community,East of England
+RY4,Hertfordshire Community NHS Trust,NHS Trust,Community,East of England
+RY5,Lincolnshire Community Health Services NHS Trust,NHS Trust,Community,Midlands
+RY6,Leeds Community Healthcare NHS Trust,NHS Trust,Community,North East and Yorkshire
+RY7,Wirral Community Health and Care NHS Foundation Trust,Foundation Trust,Community,North West
+RY8,Derbyshire Community Health Services NHS Foundation Trust,Foundation Trust,Community,Midlands
+RYA,West Midlands Ambulance Service University NHS Foundation Trust,Foundation Trust,Ambulance,Midlands
+RYC,East of England Ambulance Service NHS Trust,NHS Trust,Ambulance,East of England
+RYD,South East Coast Ambulance Service NHS Foundation Trust,Foundation Trust,Ambulance,South East
+RYE,South Central Ambulance Service NHS Foundation Trust,Foundation Trust,Ambulance,South East
+RYF,South Western Ambulance Service NHS Foundation Trust,Foundation Trust,Ambulance,South West
+RYG,Coventry and Warwickshire Partnership NHS Trust,NHS Trust,Mental Health,Midlands
+RYJ,Imperial College Healthcare NHS Trust,NHS Trust,Acute,London
+RYR,University Hospitals Sussex NHS Foundation Trust,Foundation Trust,Acute,South East
+RYV,Cambridgeshire Community Services NHS Trust,NHS Trust,Community,East of England
+RYW,Birmingham Community Healthcare NHS Foundation Trust,Foundation Trust,Community,Midlands
+RYX,Central London Community Healthcare NHS Trust,NHS Trust,Community,London
+RYY,Kent Community Health NHS Foundation Trust,Foundation Trust,Community,South East
+TAD,Bradford District Care NHS Foundation Trust,Foundation Trust,Mental Health,North East and Yorkshire
+TAH,Sheffield Health Partnership University NHS Foundation Trust,Foundation Trust,Mental Health,North East and Yorkshire
+TAJ,Black Country Healthcare NHS Foundation Trust,Foundation Trust,Mental Health,Midlands

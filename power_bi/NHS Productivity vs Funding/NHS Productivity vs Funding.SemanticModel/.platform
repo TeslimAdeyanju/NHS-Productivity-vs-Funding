@@ -1,9 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/platformProperties/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "SemanticModel"
+    "type": "SemanticModel",
+    "displayName": "NHS Productivity vs Funding"
   },
   "config": {
-    "version": "1.0"
+    "version": "2.0",
+    "logicalId": "08154447-9234-59f8-97d3-5b290d698140"
   }
 }

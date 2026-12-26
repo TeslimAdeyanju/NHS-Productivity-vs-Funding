@@ -1,0 +1,33 @@
+table dim_month
+	lineageTag: 28e4e9f3-e6a6-597e-ab7a-dec42cdac04d
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f1c1eb7-42c4-564c-a6ed-1cc9640ee799
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_label
+		dataType: string
+		lineageTag: d35fa5f4-da2f-5c9d-abfc-59d4e20ba16b
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_month.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"month_number", Int64.Type}, {"month_label", type text}}, "en-GB")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

@@ -2,7 +2,7 @@
 
 An evidence-led analysis of whether changes in NHS trust resources are associated with changes in the volume of care delivered. The project is designed to connect published NHS data, a reproducible Python and MySQL pipeline, statistical analysis, and a Power BI report.
 
-> **Project status: data pipeline and Power BI project implemented.** The official 2025/26 Final Revised and 2026/27 August YTD workbooks are ingested, reconciled, and loaded to a local MySQL database. A source-controlled PBIP report and semantic model are in `power_bi/`; open the project in Power BI Desktop to connect and render it.
+> **Project status: data pipeline and Power BI project implemented.** The official 2025/26 Final Revised and 2026/27 August YTD workbooks are ingested, reconciled, and exported as a star schema. A source-controlled five page Power BI report in `power_bi/` uses the same design as the companion NHS Trust Financial Analytics report.
 
 ## Research question
 
@@ -59,7 +59,7 @@ Initial release-specific summary statistics and group comparisons are in [Initia
 ├── python/                      # official workbook ingestion and analysis scripts
 ├── analysis/                    # planned analysis outputs and findings
 ├── reports/                     # planned report narrative and exports
-├── power_bi/                    # PBIP report, TMDL model, and setup guide
+├── power_bi/                    # PBIP report, model, star-schema CSVs, DAX measures, setup guide
 └── data/                        # local source data; not committed
 ```
 
@@ -80,11 +80,11 @@ The intended workflow is:
 1. Install dependencies with `python -m pip install -r requirements.txt`.
 2. Run `python python/ingest_nhs_productivity.py` to download, parse, join, and validate source workbooks.
 3. Review `data/processed/ingestion_quality_report.json` and the canonical CSV.
-4. Configure local MySQL once with `python python/setup_mysql.py` (see the Power BI setup guide), then load or refresh with `python python/load_mysql.py`.
+4. Run `python python/export_for_powerbi.py` to write the star-schema CSVs the report imports. The MySQL load (`python/setup_mysql.py`, `python/load_mysql.py`) is optional and supports SQL analysis.
 5. Run descriptive analysis and save tables/figures under `analysis/` or `reports/`.
-6. Open `power_bi/NHS Productivity vs Funding/NHS Productivity vs Funding.pbip` in Power BI Desktop and refresh the model.
+6. Open `power_bi/NHS Productivity vs Funding/NHS Productivity vs Funding.pbip` in Power BI Desktop, check the `DataFolder` parameter, and refresh.
 
-The source-to-CSV ingestion step is executable. MySQL DDL and loader are implemented but need a configured database to run. Raw downloads and generated outputs are ignored by Git; the source manifest and code are tracked.
+Raw downloads and generated outputs are ignored by Git; the source manifest and code are tracked.
 
 ## Documentation
 
@@ -97,7 +97,8 @@ The source-to-CSV ingestion step is executable. MySQL DDL and loader are impleme
 | [Measure Definitions](agent_docs/kpi_definitions.md) | Analytical measures and interpretation rules |
 | [Analysis Guide](analysis/README.md) | Planned analysis sequence and output conventions |
 | [Initial Findings](reports/initial_findings.md) | Latest-snapshot comparisons and interpretation limits |
-| [Power BI Guide](power_bi/setup_guide.md) | MySQL connection, model, measures, and report pages |
+| [Power BI Guide](power_bi/setup_guide.md) | Data refresh, model, report pages, and rules |
+| [DAX Measures](power_bi/dax_measures.md) | Every measure with its purpose |
 | [Six lifecycle stages](docs/stages/) | Stage-specific inputs, outputs, and completion checks |
 
 ## Current limitations

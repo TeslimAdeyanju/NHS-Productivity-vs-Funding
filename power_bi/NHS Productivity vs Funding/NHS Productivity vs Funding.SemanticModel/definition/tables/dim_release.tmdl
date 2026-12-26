@@ -1,0 +1,77 @@
+table dim_release
+	lineageTag: cdaabd01-6ffc-5a8a-bd5d-6a39825e1f9f
+
+	column release_id
+		dataType: string
+		isHidden
+		lineageTag: 0b210019-472a-58b5-b67e-a544b2eaa5b7
+		summarizeBy: none
+		sourceColumn: release_id
+
+		annotation SummarizationSetBy = User
+
+	column release_label
+		dataType: string
+		lineageTag: e21f1987-04e1-5943-ba31-2c689c8cef54
+		summarizeBy: none
+		sourceColumn: release_label
+		sortByColumn: release_order
+
+		annotation SummarizationSetBy = User
+
+	column financial_year
+		dataType: string
+		lineageTag: fcded5d0-5f0e-506a-b1ff-79354236349b
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = User
+
+	column release_status
+		dataType: string
+		lineageTag: 77b9bd7f-39b9-592f-a4c7-159a41821c02
+		summarizeBy: none
+		sourceColumn: release_status
+
+		annotation SummarizationSetBy = User
+
+	column publication_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 83e76f12-c3ba-5b99-8a81-ca49bc97e6d9
+		summarizeBy: none
+		sourceColumn: publication_date
+
+		annotation SummarizationSetBy = User
+
+	column latest_month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 280ec7bf-daf8-5678-a54b-97b80a81eb7d
+		summarizeBy: none
+		sourceColumn: latest_month_number
+
+		annotation SummarizationSetBy = User
+
+	column release_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80f89b39-cc15-5c65-9a80-e22624124ffa
+		summarizeBy: none
+		sourceColumn: release_order
+
+		annotation SummarizationSetBy = User
+
+	partition dim_release = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_release.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"release_id", type text}, {"release_label", type text}, {"financial_year", type text}, {"release_status", type text}, {"publication_date", type date}, {"latest_month_number", Int64.Type}, {"release_order", Int64.Type}}, "en-GB")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

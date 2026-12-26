@@ -1,0 +1,22 @@
+table dim_bridge
+	isHidden
+	lineageTag: 4f3f21dc-de55-5cec-9c54-6c4b8bc0403f
+
+	column step
+		dataType: string
+		lineageTag: e01a62b8-e797-56fe-aca8-7c6705096626
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: step_order
+
+	column step_order
+		dataType: int64
+		isHidden
+		lineageTag: b5084f0a-d43c-5c66-88bb-04e191354aef
+		summarizeBy: none
+		sourceColumn: step_order
+
+	partition dim_bridge = m
+		mode: import
+		source =
+				#table(type table [step = text, step_order = Int64.Type], {{"Activity growth", 1}, {"Resource effect", 2}})

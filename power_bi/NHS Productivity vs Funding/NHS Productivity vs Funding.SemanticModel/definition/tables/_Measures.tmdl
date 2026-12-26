@@ -1,0 +1,290 @@
+/// Dedicated measure container
+table _Measures
+	lineageTag: d82e2be8-0066-566f-b680-b8b3e111acb6
+
+	/// Release in filter context. Falls back to the full year, so two different time windows are never averaged together.
+	measure 'Selected Release ID' = SELECTEDVALUE(dim_release[release_id], "2025_26_march_final_revised")
+		displayFolder: Release Context
+		lineageTag: 9caa5745-d112-57a6-a777-8268df92b371
+
+	/// Readable name of the release being reported.
+	measure 'Selected Release' = VAR _release = [Selected Release ID] RETURN LOOKUPVALUE(dim_release[release_label], dim_release[release_id], _release)
+		displayFolder: Release Context
+		lineageTag: cbc4482d-8fa8-5d57-854d-4c531da95b6f
+
+	/// Simple average of trust activity growth at the release's latest year-to-date month. Every trust counts equally.
+	measure 'Avg Activity Growth %' = VAR _release = [Selected Release ID] RETURN CALCULATE(AVERAGE(fact_productivity[activity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Core Trust Measures
+		lineageTag: 0216bc6c-5b72-5867-a865-cbad20074140
+
+	/// Middle trust's activity growth. Preferred to the average because a few trusts report extreme values.
+	measure 'Median Activity Growth %' = VAR _release = [Selected Release ID] RETURN CALCULATE(MEDIAN(fact_productivity[activity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Core Trust Measures
+		lineageTag: e68a6924-256f-5107-889d-736f94b9cc57
+
+	/// Simple average of trust resource growth at the release's latest year-to-date month. Every trust counts equally.
+	measure 'Avg Resource Growth %' = VAR _release = [Selected Release ID] RETURN CALCULATE(AVERAGE(fact_productivity[resource_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Core Trust Measures
+		lineageTag: bcf8a197-2eca-5295-ae39-9f21a7fcc05d
+
+	/// Middle trust's resource growth. Preferred to the average because a few trusts report extreme values.
+	measure 'Median Resource Growth %' = VAR _release = [Selected Release ID] RETURN CALCULATE(MEDIAN(fact_productivity[resource_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Core Trust Measures
+		lineageTag: 39096e53-482c-59be-b82b-caef36c517c3
+
+	/// Simple average of trust productivity growth at the release's latest year-to-date month. Every trust counts equally.
+	measure 'Avg Productivity Growth %' = VAR _release = [Selected Release ID] RETURN CALCULATE(AVERAGE(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Core Trust Measures
+		lineageTag: cb65593a-6241-51c3-9ad8-e10102c765dd
+
+	/// Middle trust's productivity growth. Preferred to the average because a few trusts report extreme values.
+	measure 'Median Productivity Growth %' = VAR _release = [Selected Release ID] RETURN CALCULATE(MEDIAN(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Core Trust Measures
+		lineageTag: ee611847-4280-509c-b204-e40c603fe360
+
+	/// Trusts with an estimate in the selected release.
+	measure 'Total Trusts' = VAR _release = [Selected Release ID] RETURN CALCULATE(DISTINCTCOUNT(fact_productivity[org_code]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1)
+		formatString: #,0
+		displayFolder: Core Trust Measures
+		lineageTag: c015285e-f48b-5bfb-81b8-f697b2fadb9d
+
+	/// Trusts with productivity growth above zero.
+	measure 'Trusts Improved' = VAR _release = [Selected Release ID] RETURN CALCULATE(DISTINCTCOUNT(fact_productivity[org_code]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[productivity_growth] > 0) + 0
+		formatString: #,0
+		displayFolder: Core Trust Measures
+		lineageTag: 249d7bce-28eb-5ce7-bc59-cd640a568c7c
+
+	/// Trusts with productivity growth of zero or less.
+	measure 'Trusts Flat or Falling' = [Total Trusts] - [Trusts Improved]
+		formatString: #,0
+		displayFolder: Core Trust Measures
+		lineageTag: 17b6677b-eeee-5a57-a886-d56ce0983549
+
+	/// Trusts at or above 2%. The 2% target is set for the NHS as a whole, so this is a reference point, not a trust-level target.
+	measure 'Trusts Meeting 2% Target' = VAR _release = [Selected Release ID] RETURN CALCULATE(DISTINCTCOUNT(fact_productivity[org_code]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[productivity_growth] >= 0.02) + 0
+		formatString: #,0
+		displayFolder: Core Trust Measures
+		lineageTag: cc56928d-8a66-5ab6-b008-15c307601cad
+
+	/// Trusts where NHS England notes a potential data issue, Table 1a note (4).
+	measure 'Trusts Flagged' = VAR _release = [Selected Release ID] RETURN CALCULATE(DISTINCTCOUNT(fact_productivity[org_code]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[is_flagged] = 1) + 0
+		formatString: #,0
+		displayFolder: Core Trust Measures
+		lineageTag: c3a5684f-b413-513d-ba37-170076285681
+
+	/// Largest gap between published productivity and the figure rebuilt from rounded activity and resource growth. Works like a control-account reconciliation.
+	measure 'Max Formula Difference pp' = VAR _release = [Selected Release ID] RETURN CALCULATE(MAX(fact_productivity[formula_error]), dim_release[release_id] = _release) * 100
+		formatString: 0.00\p\p
+		displayFolder: Core Trust Measures
+		lineageTag: 9ad5e0d0-fec2-57c6-8c22-d2887d6ccc9a
+
+	/// Published England total. It does not respond to the sector, trust type or region slicers.
+	measure 'England Activity Growth %' = VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[activity_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, fact_official_benchmark[benchmark_level] = "National") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: 3b988900-fd61-52bd-a5e1-2c2f0c86e38a
+
+	/// Published England year-to-date figure for each month on the axis. Cumulative, not a single month's movement.
+	measure 'England Activity Growth YTD %' = VAR _release = [Selected Release ID] RETURN IF(HASONEVALUE(dim_month[month_number]), CALCULATE(AVERAGE(fact_official_benchmark[activity_growth]), dim_release[release_id] = _release, fact_official_benchmark[benchmark_level] = "National")) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: fc580d05-4675-582d-a6e3-fac30fdbfe3b
+
+	/// Published England total. It does not respond to the sector, trust type or region slicers.
+	measure 'England Resource Growth %' = VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[resource_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, fact_official_benchmark[benchmark_level] = "National") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: bacb384b-cbf2-5d6c-8c54-03f8fa69780e
+
+	/// Published England year-to-date figure for each month on the axis. Cumulative, not a single month's movement.
+	measure 'England Resource Growth YTD %' = VAR _release = [Selected Release ID] RETURN IF(HASONEVALUE(dim_month[month_number]), CALCULATE(AVERAGE(fact_official_benchmark[resource_growth]), dim_release[release_id] = _release, fact_official_benchmark[benchmark_level] = "National")) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: d10f6a6a-7813-53dc-b613-92a353c7adc4
+
+	/// Published England total. It does not respond to the sector, trust type or region slicers.
+	measure 'England Productivity Growth %' = VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[productivity_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, fact_official_benchmark[benchmark_level] = "National") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: cee4c9ae-2d28-5079-a3b1-de9e9bf6d263
+
+	/// Published England year-to-date figure for each month on the axis. Cumulative, not a single month's movement.
+	measure 'England Productivity Growth YTD %' = VAR _release = [Selected Release ID] RETURN IF(HASONEVALUE(dim_month[month_number]), CALCULATE(AVERAGE(fact_official_benchmark[productivity_growth]), dim_release[release_id] = _release, fact_official_benchmark[benchmark_level] = "National")) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: 44c24917-35c1-5938-9c2a-ffe47fc7bc96
+
+	/// Published region total. Blank at total level, because rates cannot be added up.
+	measure 'Regional Activity Growth %' = IF(HASONEVALUE(fact_official_benchmark[benchmark_name]), VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[activity_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, KEEPFILTERS(fact_official_benchmark[benchmark_level] = "Region")) * 100)
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: f1afd450-256b-52ba-a1e5-9fb4e88f73e1
+
+	/// Published region total. Blank at total level, because rates cannot be added up.
+	measure 'Regional Resource Growth %' = IF(HASONEVALUE(fact_official_benchmark[benchmark_name]), VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[resource_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, KEEPFILTERS(fact_official_benchmark[benchmark_level] = "Region")) * 100)
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: 9ecef1b9-aeb8-50db-9779-40490f51905b
+
+	/// Published region total. Blank at total level, because rates cannot be added up.
+	measure 'Regional Productivity Growth %' = IF(HASONEVALUE(fact_official_benchmark[benchmark_name]), VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[productivity_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, KEEPFILTERS(fact_official_benchmark[benchmark_level] = "Region")) * 100)
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: e530bcbb-c44a-5477-a85d-bf2c93229d1a
+
+	/// Published provider type total. Blank at total level, because rates cannot be added up.
+	measure 'Provider Type Activity Growth %' = IF(HASONEVALUE(fact_official_benchmark[benchmark_name]), VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[activity_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, KEEPFILTERS(fact_official_benchmark[benchmark_level] = "Provider type")) * 100)
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: 3eaab51a-b208-56ee-a7e6-66a400bf4757
+
+	/// Published provider type total. Blank at total level, because rates cannot be added up.
+	measure 'Provider Type Resource Growth %' = IF(HASONEVALUE(fact_official_benchmark[benchmark_name]), VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[resource_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, KEEPFILTERS(fact_official_benchmark[benchmark_level] = "Provider type")) * 100)
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: 811548c3-04dd-5790-b615-5e07630846c0
+
+	/// Published provider type total. Blank at total level, because rates cannot be added up.
+	measure 'Provider Type Productivity Growth %' = IF(HASONEVALUE(fact_official_benchmark[benchmark_name]), VAR _release = [Selected Release ID] VAR _month = LOOKUPVALUE(dim_release[latest_month_number], dim_release[release_id], _release) RETURN CALCULATE(AVERAGE(fact_official_benchmark[productivity_growth]), dim_release[release_id] = _release, dim_month[month_number] = _month, KEEPFILTERS(fact_official_benchmark[benchmark_level] = "Provider type")) * 100)
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Official NHS England Totals
+		lineageTag: 8189d0f3-4cf4-5cc7-bf33-95401768811e
+
+	/// Like an EBITDA bridge: starts with activity growth, then takes off the effect of resource growth to reach productivity growth.
+	measure 'Growth Bridge pp' = SWITCH(SELECTEDVALUE(dim_bridge[step]), "Activity growth", [England Activity Growth %], "Resource effect", [England Productivity Growth %] - [England Activity Growth %], [England Productivity Growth %])
+		formatString: +0.0\p\p;-0.0\p\p;0.0\p\p
+		displayFolder: Official NHS England Totals
+		lineageTag: 771ac96a-a837-530c-bd66-13583eb8d534
+
+	/// Average productivity growth for the half of trusts with lower resource growth.
+	measure 'Lower Group Productivity %' = VAR _release = [Selected Release ID] RETURN CALCULATE(AVERAGE(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[resource_growth_group] = "Lower resource growth") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Resource Growth Groups
+		lineageTag: cbc796c7-5731-52cc-a09b-980355d692eb
+
+	/// Median productivity growth for the lower resource growth half.
+	measure 'Lower Group Median %' = VAR _release = [Selected Release ID] RETURN CALCULATE(MEDIAN(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[resource_growth_group] = "Lower resource growth") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Resource Growth Groups
+		lineageTag: f77527c0-5a7f-5aa2-9875-7a0483491faf
+
+	/// Year-to-date version for the monthly trend. Trusts are regrouped each month.
+	measure 'Lower Group Productivity YTD %' = VAR _release = [Selected Release ID] RETURN IF(HASONEVALUE(dim_month[month_number]), CALCULATE(AVERAGE(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[resource_growth_group] = "Lower resource growth")) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Resource Growth Groups
+		lineageTag: d0b214a8-d193-53a9-8210-021247f93272
+
+	/// Average productivity growth for the half of trusts with higher resource growth.
+	measure 'Higher Group Productivity %' = VAR _release = [Selected Release ID] RETURN CALCULATE(AVERAGE(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[resource_growth_group] = "Higher resource growth") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Resource Growth Groups
+		lineageTag: 15268de1-22d0-5d1d-813f-a16ac029a321
+
+	/// Median productivity growth for the higher resource growth half.
+	measure 'Higher Group Median %' = VAR _release = [Selected Release ID] RETURN CALCULATE(MEDIAN(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[is_latest] = 1, fact_productivity[resource_growth_group] = "Higher resource growth") * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Resource Growth Groups
+		lineageTag: 3487b3ee-6215-5dc5-8ccc-f6925b63c7c5
+
+	/// Year-to-date version for the monthly trend. Trusts are regrouped each month.
+	measure 'Higher Group Productivity YTD %' = VAR _release = [Selected Release ID] RETURN IF(HASONEVALUE(dim_month[month_number]), CALCULATE(AVERAGE(fact_productivity[productivity_growth]), dim_release[release_id] = _release, fact_productivity[resource_growth_group] = "Higher resource growth")) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Resource Growth Groups
+		lineageTag: b79e2956-a19e-52ce-8e7d-35bb4509ec10
+
+	/// Lower group less higher group. Partly mathematical, because resource growth is the denominator of productivity.
+	measure 'Group Gap pp' = VAR _low = [Lower Group Productivity %] VAR _high = [Higher Group Productivity %] RETURN IF(NOT ISBLANK(_low) && NOT ISBLANK(_high), _low - _high)
+		formatString: +0.0\p\p;-0.0\p\p;0.0\p\p
+		displayFolder: Resource Growth Groups
+		lineageTag: 3ab7fefe-895c-5bea-881b-923226490c9a
+
+	/// Lower group less higher group. Partly mathematical, because resource growth is the denominator of productivity.
+	measure 'Median Group Gap pp' = VAR _low = [Lower Group Median %] VAR _high = [Higher Group Median %] RETURN IF(NOT ISBLANK(_low) && NOT ISBLANK(_high), _low - _high)
+		formatString: +0.0\p\p;-0.0\p\p;0.0\p\p
+		displayFolder: Resource Growth Groups
+		lineageTag: 7cd338fb-6910-5b07-82e3-c2b976b1b5df
+
+	/// Median of all trusts in the same sector, ignoring the trust in the current row.
+	measure 'Sector Median Productivity %' = VAR _sector = SELECTEDVALUE(dim_trust[sector]) RETURN IF(NOT ISBLANK([Avg Productivity Growth %]) && NOT ISBLANK(_sector), CALCULATE([Median Productivity Growth %], ALL(dim_trust), dim_trust[sector] = _sector))
+		formatString: 0.0\%;-0.0\%;0.0\%
+		displayFolder: Benchmarking
+		lineageTag: fba696d1-2264-57af-bd42-31e453395cab
+
+	/// Trust result less its sector median.
+	measure 'Productivity vs Sector Median pp' = IF(NOT ISBLANK([Sector Median Productivity %]), [Avg Productivity Growth %] - [Sector Median Productivity %])
+		formatString: +0.0\p\p;-0.0\p\p;0.0\p\p
+		displayFolder: Benchmarking
+		lineageTag: 0f1699ee-40c9-565b-bb67-b9a1d18ebbe4
+
+	/// Rank within the current slicer selection. Used only to filter the ten-trust charts.
+	measure 'Productivity Rank High' = IF(NOT ISBLANK([Avg Productivity Growth %]), RANKX(FILTER(ALLSELECTED(dim_trust), NOT ISBLANK([Avg Productivity Growth %])), [Avg Productivity Growth %], , DESC, Skip))
+		formatString: 0
+		displayFolder: Benchmarking
+		lineageTag: 2dde8db6-a420-5ef1-bc25-441e5335a63d
+
+	/// Rank within the current slicer selection. Used only to filter the ten-trust charts.
+	measure 'Productivity Rank Low' = IF(NOT ISBLANK([Avg Productivity Growth %]), RANKX(FILTER(ALLSELECTED(dim_trust), NOT ISBLANK([Avg Productivity Growth %])), [Avg Productivity Growth %], , ASC, Skip))
+		formatString: 0
+		displayFolder: Benchmarking
+		lineageTag: 45d6b9a2-a46a-5e68-8ca4-c2b48ac12e38
+
+	/// Marks trusts where NHS England notes a potential data issue.
+	measure 'Data Flag' = IF([Trusts Flagged] > 0 && HASONEVALUE(dim_trust[org_code]), "Check data")
+		displayFolder: Benchmarking
+		lineageTag: 244caacf-824b-5599-9062-47fe74666ff1
+
+	/// Green at 2% or more, Amber from 0% to 2%, Red below 0%.
+	measure 'England Productivity RAG' = VAR _value = [England Productivity Growth %] RETURN SWITCH(TRUE(), ISBLANK(_value), "Grey", _value >= 2, "Green", _value >= 0, "Amber", "Red")
+		displayFolder: RAG Status
+		lineageTag: b4c1a443-7c64-5471-bee7-6e7309bf1501
+
+	/// NHS palette colour for the status.
+	measure 'England Productivity RAG Colour' = SWITCH([England Productivity RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
+		displayFolder: RAG Status
+		lineageTag: 9e96ec98-3c10-5107-87b4-3054781d2b26
+
+	/// Readable text colour for the status background.
+	measure 'England Productivity RAG Text Colour' = SWITCH([England Productivity RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		displayFolder: RAG Status
+		lineageTag: 468fa852-57bb-5ac0-980e-2f4045b0ab3a
+
+	/// Green at 2% or more, Amber from 0% to 2%, Red below 0%.
+	measure 'Trust Productivity RAG' = VAR _value = [Avg Productivity Growth %] RETURN SWITCH(TRUE(), ISBLANK(_value), "Grey", _value >= 2, "Green", _value >= 0, "Amber", "Red")
+		displayFolder: RAG Status
+		lineageTag: 94615b9d-b148-571c-bfb5-66f9bffa0dfd
+
+	/// NHS palette colour for the status.
+	measure 'Trust Productivity RAG Colour' = SWITCH([Trust Productivity RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
+		displayFolder: RAG Status
+		lineageTag: 3c8a64a8-d772-59bb-8365-518a62fb6c6e
+
+	/// Readable text colour for the status background.
+	measure 'Trust Productivity RAG Text Colour' = SWITCH([Trust Productivity RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		displayFolder: RAG Status
+		lineageTag: 9c904c36-c2c8-51c4-adc2-3a7fe9f2d210
+
+	/// Card text for the headline result.
+	measure 'England Productivity Label' = FORMAT([England Productivity Growth %], "0.0") & "% vs 2% target"
+		displayFolder: Dynamic Titles and Labels
+		lineageTag: 4f64a3fa-fd14-5505-9319-56cac90f98e9
+
+	/// Card text for the count of improving trusts.
+	measure 'Trusts Improved Label' = FORMAT([Trusts Improved], "0") & " of " & FORMAT([Total Trusts], "0") & " trusts"
+		displayFolder: Dynamic Titles and Labels
+		lineageTag: 8ee90ed7-301d-50e5-860e-d91ac023cd5e
+
+	column 'Measure Placeholder'
+		isHidden
+		lineageTag: 197861f4-95fc-56e7-8dc1-d0b510c9cf04
+		isNameInferred
+		sourceColumn: [Measure Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Measure Placeholder", BLANK())

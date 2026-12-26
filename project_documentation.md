@@ -43,8 +43,8 @@ Provider counts are the number of provider rows present in each source workbook.
 | 2. Data ingestion | Download + workbook parser | Raw XLSX files and canonical CSV |
 | 3. Cleaning and transformation | Provider filtering, key alignment, status and formula checks | Validated trust × YTD × vintage records |
 | 4. Data modelling and analytics | MySQL dimensions, fact table, view; descriptive script | SQL Gold view and group summaries |
-| 5. Reporting preparation | MySQL view and CSV output schema | Stable reporting fields with release context |
-| 6. Visualisation and insights | PBIP source report implemented; desktop refresh pending | Release-separated KPI report and findings note |
+| 5. Reporting preparation | `python/export_for_powerbi.py` star-schema CSVs; optional MySQL view | Stable reporting fields with release context |
+| 6. Visualisation and insights | Five page PBIP report in the companion project's design | Power BI report and findings note |
 
 Stage guides live in [`docs/stages/`](docs/stages/).
 
@@ -101,7 +101,19 @@ To parse the already downloaded source files without network access:
 python python/ingest_nhs_productivity.py --no-download
 ```
 
-To set up the project database and application user, then load the processed CSV, use `python/setup_mysql.py` and `python/load_mysql.py`. Pass administrator and application password file paths to setup; set `MYSQL_USER`, `MYSQL_DATABASE`, and `MYSQL_PASSWORD_FILE` for the loader. See the [Power BI setup guide](power_bi/setup_guide.md) for the exact commands. The setup script creates the tables and reporting view.
+To set up the project database and application user, then load the processed CSV, use `python/setup_mysql.py` and `python/load_mysql.py`. The setup script creates the tables and reporting view:
+
+```bash
+python python/setup_mysql.py \
+  --admin-password-file /path/to/private/mysql-admin-password \
+  --app-password-file /path/to/private/nhs-productivity-password
+MYSQL_USER=nhs_productivity_app \
+MYSQL_DATABASE=nhs_productivity \
+MYSQL_PASSWORD_FILE=/path/to/private/nhs-productivity-password \
+python python/load_mysql.py
+```
+
+The Power BI report does not need MySQL. It imports the CSVs written by `python python/export_for_powerbi.py`; see the [Power BI setup guide](power_bi/setup_guide.md).
 
 `load_mysql.py` uses idempotent upserts keyed by release, trust, and YTD month. Keep password files outside the repository.
 
@@ -117,12 +129,12 @@ The workbook pipeline has been run against both downloaded releases. It extracte
 
 Completed locally:
 
-- Created the MySQL database, project account, reporting view, and loaded all 3,465 trust/YTD records. The PBIP connects to this view.
-- Added a source-controlled PBIP report with release-separated measures for each release's latest available YTD snapshot.
+- Created the MySQL database, project account, reporting view, and loaded all 3,465 trust/YTD records.
+- Rebuilt the Power BI report in the NHS Trust Financial Analytics design: star schema, one `_Measures` table, five pages, and official England totals beside trust medians.
 
 Remaining:
 
-- Open and refresh the PBIP in Power BI Desktop on Windows to verify visual rendering and connector compatibility; Power BI Desktop is unavailable on this Mac.
+- Refresh the report in Power BI Desktop and check every visual. It opens in Desktop with all five pages, but the first data refresh has not been completed.
 - Review the generated group summary and prepare a cautious findings note.
 - Add earlier compatible releases if NHS England publishes them, then reassess whether panel analysis is possible.
 

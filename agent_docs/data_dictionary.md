@@ -37,6 +37,16 @@ Grain: one row per NHS England release vintage × provider ODS code × YTD month
 | `fact_productivity_estimate` | Release ID × ODS code × period key | Published and recomputed growth measures plus snapshot-specific resource-growth rank/group |
 | `vw_trust_productivity` | Same as fact grain | Joined reporting view with trust, release, period, and resource-growth group descriptions |
 
+## Power BI star schema: `power_bi/data/`
+
+| Table | Grain | Fields worth noting |
+|---|---|---|
+| `dim_trust` | ODS code | `sector`, `region` and `trust_type` come from `data/reference/trust_reference.csv` |
+| `dim_release` | Release ID | `release_label` is the slicer text; `latest_month_number` is the release's last month |
+| `dim_month` | Financial month | April = 1 |
+| `fact_productivity` | Release, trust, year-to-date month | `is_latest` marks the release's last month; `is_flagged` marks NHS England data note (4) |
+| `fact_official_benchmark` | Release, month, official total | England, region and provider type totals from Tables 1a to 1c and 2a to 2c |
+
 ## Quality report
 
 `ingestion_quality_report.json` records generation time, source hashes, provider count, YTD snapshot count, total row count, estimate status values, and formula reconciliation error by release.

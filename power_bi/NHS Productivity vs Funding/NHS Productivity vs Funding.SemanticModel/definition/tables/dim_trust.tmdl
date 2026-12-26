@@ -1,0 +1,54 @@
+table dim_trust
+	lineageTag: d04f3ecc-9a56-5be7-9ebf-2e1f2922a8dc
+
+	column org_code
+		dataType: string
+		lineageTag: 60a8d0ae-64a8-57ee-bb1f-e07d60c7fe02
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = User
+
+	column organisation_name
+		dataType: string
+		lineageTag: f9f2af10-39a8-5ed4-850a-3ed69bdd62c1
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = User
+
+	column trust_type
+		dataType: string
+		lineageTag: d49e46aa-b02c-549c-8e71-a4a255a82ad5
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = User
+
+	column sector
+		dataType: string
+		lineageTag: d1eb6ccb-ebba-5cc1-bc28-cad5802902e4
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: d0f2a241-765d-50f0-b9a2-a34aeaf1ac0d
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	partition dim_trust = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_trust.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"org_code", type text}, {"organisation_name", type text}, {"trust_type", type text}, {"sector", type text}, {"region", type text}}, "en-GB")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

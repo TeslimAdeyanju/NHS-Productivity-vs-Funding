@@ -6,7 +6,7 @@ Explain the evidence, uncertainty, and limits to decision-makers and portfolio r
 
 ## Work
 
-- Maintain the release-separated PBIP KPI report in `power_bi/` and validate it in Power BI Desktop.
+- Maintain the five page PBIP report through `power_bi/build_pbip.py` and check it in Power BI Desktop. Pages are listed in the [Power BI guide](../../../power_bi/setup_guide.md).
 - Show activity and resource growth alongside productivity growth, with a within-snapshot resource-growth-group comparison.
 - Label period, population, units, source, and measure definition on each page.
 - Write a findings note only after validating every figure against analysis outputs.
@@ -18,4 +18,4 @@ Power BI report, screenshots or published link when available, and a concise fin
 
 ## Completion check
 
-Every visual reconciles to the Gold outputs; release-specific measures and denominators are clear; caveats are visible; claims do not exceed the evidence. The current source report still needs a Power BI Desktop refresh and visual review.
+Every visual reconciles to the Gold outputs; release-specific measures and denominators are clear; caveats are visible; claims do not exceed the evidence.

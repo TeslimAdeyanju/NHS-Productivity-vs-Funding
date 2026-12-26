@@ -1,0 +1,19 @@
+relationship fact_productivity_org_code_dim_trust
+	fromColumn: fact_productivity.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_productivity_release_id_dim_release
+	fromColumn: fact_productivity.release_id
+	toColumn: dim_release.release_id
+
+relationship fact_productivity_month_number_dim_month
+	fromColumn: fact_productivity.month_number
+	toColumn: dim_month.month_number
+
+relationship fact_official_benchmark_release_id_dim_release
+	fromColumn: fact_official_benchmark.release_id
+	toColumn: dim_release.release_id
+
+relationship fact_official_benchmark_month_number_dim_month
+	fromColumn: fact_official_benchmark.month_number
+	toColumn: dim_month.month_number

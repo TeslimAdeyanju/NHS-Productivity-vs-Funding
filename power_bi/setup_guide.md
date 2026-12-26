@@ -1,39 +1,65 @@
 # Power BI Setup Guide
 
-## Project and connection
+The report uses the same design as the [NHS Trust Financial Analytics](https://github.com/TeslimAdeyanju/NHS-Trust-Financial-Analytics) report: 1600 x 900 pages, NHS blue banner, NHS theme, slicers under the banner, a star schema and one `_Measures` table.
 
-The source-controlled Power BI project is `NHS Productivity vs Funding/NHS Productivity vs Funding.pbip`. Its TMDL model imports `vw_trust_productivity` from the local `nhs_productivity` MySQL database. The two release pages include KPI cards, a monthly YTD line chart for activity/resources/productivity, and a provider-group productivity comparison. The coverage page shows the provider counts. PBIP definitions are ready to open; this Mac does not have Power BI Desktop installed, so a Desktop refresh is still needed to validate the rendered visuals and connector compatibility.
-
-Set up MySQL on this machine and load the rows (admin and application passwords are read from private files; they are never put in the repository):
+## 1. Refresh the data
 
 ```bash
-python -m pip install -r requirements.txt
-python python/setup_mysql.py \
-  --admin-password-file /path/to/private/mysql-admin-password \
-  --app-password-file /path/to/private/nhs-productivity-password
-MYSQL_USER=nhs_productivity_app \
-MYSQL_DATABASE=nhs_productivity \
-MYSQL_PASSWORD_FILE=/path/to/private/nhs-productivity-password \
-python python/load_mysql.py
+python python/ingest_nhs_productivity.py   # NHS England workbooks to one clean CSV
+python python/export_for_powerbi.py        # clean CSV to the star-schema CSVs in power_bi/data/
 ```
 
-The setup script creates `nhs_productivity`, the schema and reporting view, plus `nhs_productivity_app` with `SELECT`, `INSERT`, and `UPDATE` rights on this database. Power BI uses that same account. The model source is set to `127.0.0.1:3306`, so Power BI and MySQL must run on the same host. If you open the project on Windows while MySQL remains on this Mac, make MySQL reachable from Windows and change the `MySQLServer` expression in `NHS Productivity vs Funding.SemanticModel/definition/expressions.tmdl` to the Mac's reachable address first. Enter the account password in Power BI's credential prompt; it is not embedded in the PBIP/TMDL files. If Power BI asks for a MySQL connector, install the Oracle MySQL Connector/NET supported by the Power BI Desktop version in use, then reopen the PBIP.
+The report imports these CSV files. It does not need MySQL. The MySQL load is still available for SQL analysis.
 
-## Pages and measures
+| CSV and table | Rows | Grain |
+|---|---:|---|
+| `dim_trust` | 205 | One row per trust: name, trust type, sector, region |
+| `dim_release` | 2 | One row per NHS England release |
+| `dim_month` | 12 | One row per financial month, April = 1 |
+| `fact_productivity` | 3,465 | One row per release, trust and year-to-date month |
+| `fact_official_benchmark` | 204 | One row per release, month and official total (England, region, provider type) |
 
-1. **2025/26 Final Revised:** provider count and mean activity, resource, and productivity growth, plus a lower-vs-higher resource-growth productivity gap for the March 2026 full-year snapshot. The line chart shows all 12 YTD snapshots in this release.
-2. **2026/27 August YTD provisional:** the same KPIs for the August 2026 April–August YTD snapshot. The line chart shows the five YTD snapshots in this release.
-3. **Data coverage:** provider counts by release, with release scope and provisional/revised labels in the page names.
+`dim_bridge` (two steps for the waterfall chart) is defined inside the model.
 
-All growth measures are ratios shown as percentages. “Lower” and “Higher” resource groups split the providers at each release/YTD snapshot around the median resource-growth rank; these are descriptive groups, not treatment/control groups. A positive gap means average productivity growth is higher in the lower-resource-growth group. Each release’s measures explicitly filter its own `release_id` and final available YTD month so monthly snapshots are not averaged together and the two different time windows are not pooled.
+## 2. Open the report
 
-The source grain is publication vintage × provider × YTD month. The two periods overlap neither as a comparable full-year series nor as a common sample; interpret each page separately. The source's productivity metric is calculated from activity and resource growth, so the group gap is descriptive and partly algebraically dependent on those components. This data does not establish causality or measure patient outcomes.
+1. Open `NHS Productivity vs Funding/NHS Productivity vs Funding.pbip` in Power BI Desktop on Windows.
+2. If your files are somewhere else, go to **Transform data > Edit parameters** and change `DataFolder` to the full path of `power_bi/data`, ending in `\`. The default is the Parallels path to the project on this Mac.
+3. Select **Refresh now**. A PBIP holds no data until it is refreshed.
 
-## Validation before publication
+## 3. Relationships
 
-- Confirm the MySQL connector can refresh `vw_trust_productivity` in Power BI Desktop and both chart types render.
-- Reconcile displayed counts and values to the CSV and MySQL aggregate queries.
-- Check each release-specific measure and visible label after refresh.
-- Label rate units, financial years, group split, and trust population.
-- Distinguish association from causal effect and productivity proxy from patient outcomes.
-- Add a screenshot or published report link to the root README only after the report is available.
+All are many to one with single direction filtering.
+
+```text
+fact_productivity[org_code]           -> dim_trust[org_code]
+fact_productivity[release_id]         -> dim_release[release_id]
+fact_productivity[month_number]       -> dim_month[month_number]
+fact_official_benchmark[release_id]   -> dim_release[release_id]
+fact_official_benchmark[month_number] -> dim_month[month_number]
+```
+
+`fact_official_benchmark` has no link to `dim_trust`. These are NHS England's own totals, so the sector, trust type and region slicers do not change them.
+
+## 4. Pages
+
+| Page | Purpose |
+|---|---|
+| Executive Summary | Official England figures against the 2% target, trusts improving, sector and region medians, year-to-date trend |
+| Productivity Drivers | Bridge from activity growth to productivity growth, official totals by provider type and region, trust table |
+| Resource Growth Comparison | Lower against higher resource growth groups: cards, medians, trend, sector table |
+| Trust Benchmarking | Ten highest and lowest trusts, each trust against its sector median, data quality notes |
+| Data Coverage and Method | Release coverage, checks, method and limits |
+
+The Release slicer allows one choice, because a full year and a five month period must not be averaged together. Slicer choices carry across pages.
+
+## 5. Rules used in the report
+
+- **Official totals lead.** A simple average of trusts gives 3.9% for 2025/26, against the official England figure of 3.5%. For April to August 2026 the gap is wider: 2.9% against 1.6%.
+- **Medians over averages** for sectors and regions, because a few trusts report extreme values, many of them carrying an NHS England data note.
+- **Status colours:** green at 2% or more, amber from 0% to 2%, red below 0%. The 2% is the national target in the [10 Year Health Plan](https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-executive-summary), not a target set for each trust.
+- **Sector, region and trust type** come from the NHS Trust Financial Analytics project, stored in `data/reference/trust_reference.csv`. North London NHS Foundation Trust was added by hand because it was formed after that list.
+
+## 6. Changing the report
+
+Edit `power_bi/build_pbip.py` and run `python power_bi/build_pbip.py`. It rebuilds the pages, model, `dax/_Measures.tmdl` and [`dax_measures.md`](dax_measures.md). Changes saved in Desktop are overwritten the next time it runs.
