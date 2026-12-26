@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "93d05e0de269471b95fa",
+  "position": {
+    "x": 1008,
+    "y": 70,
+    "z": 4,
+    "height": 150,
+    "width": 225,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "2025 26 Final Revised Productivity Group Gap"
+                }
+              },
+              "queryRef": "Measures.2025 26 Final Revised Productivity Group Gap",
+              "nativeQueryRef": "2025 26 Final Revised Productivity Group Gap"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

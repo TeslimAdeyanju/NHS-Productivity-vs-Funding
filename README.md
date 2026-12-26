@@ -1,71 +1,113 @@
-# Does Money Buy Productivity in NHS Trusts?
+# NHS Productivity vs Funding
 
-An independent, evidence led test of whether extra funding turns into extra treatment at trust level, built on public NHS data.
+An evidence-led analysis of whether changes in NHS trust resources are associated with changes in the volume of care delivered. The project is designed to connect published NHS data, a reproducible Python and MySQL pipeline, statistical analysis, and a Power BI report.
 
-**Stack:** Python, MySQL star schema, SQL views, Power BI with DAX
-**Status:** Planned build, scaffold only
+> **Project status: data pipeline and Power BI project implemented.** The official 2025/26 Final Revised and 2026/27 August YTD workbooks are ingested, reconciled, and loaded to a local MySQL database. A source-controlled PBIP report and semantic model are in `power_bi/`; open the project in Power BI Desktop to connect and render it.
 
----
+## Research question
 
-## The claim being tested
+> **Across NHS trusts, how is real-terms resource growth associated with cost-weighted activity growth and the productivity growth implied by those changes?**
 
-In its analysis headlined "NHS wastes billions doled out by Labour" ([Laura Donnelly and Ben Butcher, The Telegraph, published 22 November 2026](https://www.telegraph.co.uk/news/2026/11/22/nhs-wasting-billions-taxpayers-cash-data-hospitals/)), the newspaper compared 111 acute and specialist trusts across April to July 2026 against the same period a year earlier. It reported that trusts in the half with the biggest funding increases saw productivity fall on average, while trusts in the other half saw it rise. The article itself notes that its statistics are provisional, cover four months, and weight treatment volumes by average cost rather than measuring outcomes. The chair of NHS England was reported as describing a "significant reduction in productivity" alongside a large spending rise.
+The project uses the published NHS England trust-level productivity estimates as its primary source. Those estimates directly publish activity growth, real-terms resource growth, and productivity growth. Resource growth is not the same as allocated funding. The project will compare components and check the published productivity formula; it will not claim to reconstruct the NHS England metric from raw PFR and activity records.
 
-This project does not take a side on the politics. It asks a narrower question: **does that relationship survive a proper test?**
+## Scope and hypotheses
 
-> Attribution note: figures from the article are described, not reproduced, and are never treated as verified. Every number in this repository comes from the source datasets listed in `docs/data_sources.md`.
-
-## Why the headline needs testing
-
-| Threat | Why it matters | How this project handles it |
+| Code | Question to test | Planned evidence |
 |---|---|---|
-| Short window | Four months is dominated by seasonal and one off effects | Use full financial years and several years where available |
-| Productivity is a ratio | Pay awards raise resources without raising treatment | Separate pay driven growth from capacity driven growth |
-| Regression to the mean | Unusually weak or strong trusts drift back toward average | Control for prior year productivity |
-| Data recording differences | Activity can be counted by a different trust from the one employing the staff | Flag shared service hosts and show results with and without them |
-| Case mix | A specialist hospital is not comparable to a district general hospital | Group by trust type and weight activity by cost |
-| Averages hide outliers | A few trusts can drive a mean | Report medians and interquartile ranges |
+| H1 | How is real-resource growth associated with productivity growth across trusts? | Trust-level descriptive comparison by resource-growth group |
+| H2 | Does the relationship differ between full-year and in-year estimates? | Separate comparisons by publication vintage and YTD window |
+| H3 | How do activity and resource growth combine into productivity growth? | Formula reconciliation and component-level comparison |
+| H4 | Does prior trust performance explain current productivity change? | Deferred until a longer comparable trust-level series is published |
 
-## Hypotheses
+The study is observational. Results will describe associations and measurement limits, not establish that funding causes productivity changes.
 
-| Code | Hypothesis |
-|---|---|
-| H1 | Larger funding growth is associated with weaker short run productivity growth |
-| H2 | The association weakens over a two to three year window |
-| H3 | Part of the gap is a measurement artefact of dividing by resources |
-| H4 | Prior year productivity predicts change better than funding does |
+## Analytical framework
 
-## Repository layout
+The project follows the six-stage analytics lifecycle used in the companion [NHS Trust Financial Analytics](https://github.com/TeslimAdeyanju/NHS-Trust-Financial-Analytics) project:
+
+1. **Data sourcing:** use the official NHS Productivity Growth Estimates series and preserve its methodology/version metadata.
+2. **Data ingestion:** download the two listed workbooks and retain local source files with provenance.
+3. **Cleaning and transformation:** extract provider rows and align three metrics by ODS code and YTD month.
+4. **Data modelling and analytics:** create conformed trust and period dimensions, fact tables, Gold views, and statistical outputs.
+5. **Preparation for reporting:** publish documented, stable trust/YTD/vintage datasets and measures.
+6. **Visualisation and insights:** use the release-separated Power BI report and write findings with caveats.
+
+The intended data flow is:
+
+```text
+Published NHS sources → data/raw (Bronze) → cleaned/conformed tables (Silver)
+                      → analytical views and model outputs (Gold)
+                      → Python findings and Power BI report
+```
+
+See [Project Documentation](project_documentation.md) and the [stage guides](docs/stages/) for implementation details and completion criteria.
+
+Initial release-specific summary statistics and group comparisons are in [Initial Findings](reports/initial_findings.md). They are descriptive and should not be interpreted as causal effects.
+
+## Current repository
 
 ```text
 .
 ├── README.md
+├── project_documentation.md
+├── agent_docs/                  # data dictionary and measure definitions
 ├── docs/
-│   ├── data_sources.md      # every dataset, access date, version
-│   └── method.md            # definitions and limits
-├── sql/
-│   ├── 01_schema.sql        # star schema
-│   └── 02_views.sql         # productivity growth view
-├── python/
-│   ├── 01_reproduce_headline.py
-│   └── 02_controls_and_persistence.py
-├── data/                    # not committed, see data/README.md
-└── powerbi/                 # report file and screenshots (later)
+│   ├── data_sources.md
+│   ├── method.md
+│   └── stages/                  # six lifecycle stage guides
+├── sql/                         # MySQL schema and analytical view
+├── python/                      # official workbook ingestion and analysis scripts
+├── analysis/                    # planned analysis outputs and findings
+├── reports/                     # planned report narrative and exports
+├── power_bi/                    # PBIP report, TMDL model, and setup guide
+└── data/                        # local source data; not committed
 ```
 
-## How to reproduce
+## Productivity definition
 
-1. Download the datasets listed in `docs/data_sources.md` into `data/raw/`.
-2. Run `sql/01_schema.sql` then load the cleaned tables.
-3. Run `sql/02_views.sql` and export `vw_trust_productivity` to `data/processed/trust_productivity.csv`.
-4. Run the Python scripts in order.
+The source publishes activity growth and real-terms resource growth. Its productivity calculation is:
 
-## Limits
+```text
+productivity_growth_t = (1 + activity_growth_t) / (1 + resource_growth_t) - 1
+```
 
-- Public data may not reproduce the newspaper's productivity measure exactly. This project defines its own measure and documents it in `docs/method.md`.
-- Results show association, not causation.
-- Weighted activity is published with a lag, so the latest period may be unavailable.
+The source describes the metric as management information and notes data-quality and interpretation limits. The pipeline checks this formula using the rounded published components. Read [Method and Definitions](docs/method.md) for the period and revision rules.
+
+## Reproducibility
+
+The intended workflow is:
+
+1. Install dependencies with `python -m pip install -r requirements.txt`.
+2. Run `python python/ingest_nhs_productivity.py` to download, parse, join, and validate source workbooks.
+3. Review `data/processed/ingestion_quality_report.json` and the canonical CSV.
+4. Configure local MySQL once with `python python/setup_mysql.py` (see the Power BI setup guide), then load or refresh with `python python/load_mysql.py`.
+5. Run descriptive analysis and save tables/figures under `analysis/` or `reports/`.
+6. Open `power_bi/NHS Productivity vs Funding/NHS Productivity vs Funding.pbip` in Power BI Desktop and refresh the model.
+
+The source-to-CSV ingestion step is executable. MySQL DDL and loader are implemented but need a configured database to run. Raw downloads and generated outputs are ignored by Git; the source manifest and code are tracked.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [Project Documentation](project_documentation.md) | Business question, method, architecture, workflow, limitations, and completion criteria |
+| [Data Sources](docs/data_sources.md) | Source inventory, grain, coverage, provenance, and availability checks |
+| [Method and Definitions](docs/method.md) | Productivity formula, comparison design, controls, and limitations |
+| [Data Dictionary](agent_docs/data_dictionary.md) | Table and field definitions with source grain |
+| [Measure Definitions](agent_docs/kpi_definitions.md) | Analytical measures and interpretation rules |
+| [Analysis Guide](analysis/README.md) | Planned analysis sequence and output conventions |
+| [Initial Findings](reports/initial_findings.md) | Latest-snapshot comparisons and interpretation limits |
+| [Power BI Guide](power_bi/setup_guide.md) | MySQL connection, model, measures, and report pages |
+| [Six lifecycle stages](docs/stages/) | Stage-specific inputs, outputs, and completion checks |
+
+## Current limitations
+
+- The available official series currently supports a 2025/26 full-year final-revised comparison and a separate 2026/27 August YTD provisional comparison, not a multi-year panel.
+- Trust mergers, service recording changes, and source restatements can affect comparisons; preserve publication vintage and provider notes.
+- Weighted activity is a proxy for volume and may not represent quality, outcomes, or all care delivered.
+- A ratio can fall when resources rise faster than activity, even where capacity or patient outcomes improve.
+- Public data may not reproduce the newspaper's short-period measure.
 
 ## Author
 
-Teslim Adeyanju, Financial Data Analyst and Associate Chartered Accountant. This is independent analysis of public data and does not represent an NHS position.
+Teslim Adeyanju — independent analysis of public data; not an NHS position.

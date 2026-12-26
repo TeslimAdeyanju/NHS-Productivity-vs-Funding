@@ -1,0 +1,28 @@
+{
+  "source_name": "NHS Productivity Growth Estimates",
+  "publisher": "NHS England Digital",
+  "access_date": "2026-12-26",
+  "series_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mi-nhs-productivity-growth-estimates",
+  "records": [
+    {
+      "release_id": "2025_26_march_final_revised",
+      "publication_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mi-nhs-productivity-growth-estimates/march-2026-final-revised",
+      "download_url": "https://files.digital.nhs.uk/D6/66252B/NHS%20Productivity%20Growth%20Estimates%20from%20April%202025%20to%20March%202026%20Final%20Revised%20for%20NHS%20Trusts.xlsx",
+      "file_name": "nhs_productivity_growth_estimates_2025_26_final_revised.xlsx",
+      "publication_date": "2026-08-13",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "release_status": "Final Revised"
+    },
+    {
+      "release_id": "2026_27_august_provisional",
+      "publication_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mi-nhs-productivity-growth-estimates/august-2026",
+      "download_url": "https://files.digital.nhs.uk/40/0EFA54/NHS%20Productivity%20Growth%20Estimates%20from%20April%202026%20to%20August%202026%20for%20NHS%20Trusts.xlsx",
+      "file_name": "nhs_productivity_growth_estimates_2026_08.xlsx",
+      "publication_date": "2026-12-10",
+      "period_start": "2026-04-01",
+      "period_end": "2026-08-31",
+      "release_status": "Provisional"
+    }
+  ]
+}

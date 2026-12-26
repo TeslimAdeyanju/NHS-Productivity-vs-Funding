@@ -1,7 +1,6 @@
-data/raw/
-data/processed/
-*.pbix.bak
-__pycache__/
 .venv/
-.env
+__pycache__/
+*.py[cod]
 .DS_Store
+analysis/outputs/
+!power_bi/**/*.json

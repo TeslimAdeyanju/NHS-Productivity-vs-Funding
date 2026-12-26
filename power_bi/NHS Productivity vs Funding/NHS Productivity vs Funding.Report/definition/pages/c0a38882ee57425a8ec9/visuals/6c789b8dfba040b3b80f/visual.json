@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "6c789b8dfba040b3b80f",
+  "position": {
+    "x": 518,
+    "y": 70,
+    "z": 2,
+    "height": 150,
+    "width": 225,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "2026 27 August YTD Average Activity"
+                }
+              },
+              "queryRef": "Measures.2026 27 August YTD Average Activity",
+              "nativeQueryRef": "2026 27 August YTD Average Activity"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,33 +1,37 @@
-"""Step 2: test whether the headline survives controls and persistence checks."""
-import numpy as np
-import pandas as pd
-import statsmodels.formula.api as smf
+"""Check whether published releases support the planned panel analysis.
 
-df = pd.read_csv("data/processed/trust_productivity.csv")
+The currently sourced series does not yet supply a multi-year trust panel.
+This script reports coverage and exits without fitting an unsupported model.
+"""
 
-# Sort first so the lag lines up within each trust
-df = df.sort_values(["trust_code", "financial_year"])
+from __future__ import annotations
 
-# Prior year productivity growth lets us test for regression to the mean
-df["prior_productivity_growth"] = df.groupby("trust_code")["productivity_growth"].shift(1)
+import csv
+from pathlib import Path
 
-# Baseline: does funding growth explain productivity growth?
-m1 = smf.ols("productivity_growth ~ resource_growth", data=df).fit(cov_type="HC3")
 
-# Add controls: prior performance, trust type and size.
-# HC3 gives robust standard errors when variance differs across trusts.
-m2 = smf.ols(
-    "productivity_growth ~ resource_growth + prior_productivity_growth"
-    " + C(trust_type) + np.log(real_resources)",
-    data=df,
-).fit(cov_type="HC3")
+ROOT = Path(__file__).resolve().parents[1]
+INPUT = ROOT / "data" / "processed" / "nhs_productivity_estimates.csv"
 
-print("Funding coefficient, no controls:  ", m1.params["resource_growth"])
-print("Funding coefficient, with controls:", m2.params["resource_growth"])
 
-# Persistence: does last year's funding growth predict this year's productivity change?
-df["funding_growth_lag"] = df.groupby("trust_code")["resource_growth"].shift(1)
-persistence = (
-    df[["funding_growth_lag", "productivity_growth"]].dropna().corr(method="spearman")
-)
-print(persistence)  # Spearman is robust to extreme trusts
+def main() -> None:
+    if not INPUT.exists():
+        raise SystemExit("Processed data is missing; run python python/ingest_nhs_productivity.py first")
+    with INPUT.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    annual = {
+        (row["release_id"], row["financial_year"])
+        for row in rows
+        if row["ytd_month_number"] == "12" and row["estimate_status"] == "Final Revised"
+    }
+    print(f"Complete-year final-revised release/year pairs available: {len(annual)}")
+    for release_id, financial_year in sorted(annual):
+        print(f"  {release_id}: {financial_year}")
+    if len({financial_year for _, financial_year in annual}) < 3:
+        print("Panel controls and multi-year persistence are deferred: fewer than three comparable annual periods are available.")
+        return
+    print("Coverage threshold met. Define and review the panel specification before estimating models.")
+
+
+if __name__ == "__main__":
+    main()

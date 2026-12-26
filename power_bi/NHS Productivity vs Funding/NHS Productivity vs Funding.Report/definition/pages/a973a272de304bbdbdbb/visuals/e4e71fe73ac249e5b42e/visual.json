@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "e4e71fe73ac249e5b42e",
+  "position": {
+    "x": 273,
+    "y": 70,
+    "z": 1,
+    "height": 150,
+    "width": 225,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "2025 26 Final Revised Average Productivity"
+                }
+              },
+              "queryRef": "Measures.2025 26 Final Revised Average Productivity",
+              "nativeQueryRef": "2025 26 Final Revised Average Productivity"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

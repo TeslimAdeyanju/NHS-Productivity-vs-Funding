@@ -1,0 +1,7 @@
+expression MySQLServer = "127.0.0.1"
+	lineageTag: 89c46e01-46af-490a-b750-9e840248b847
+
+expression Source =
+		MySQL.Database(MySQLServer, "nhs_productivity", [ReturnSingleDatabase=true])
+	lineageTag: d2d93c15-cd0c-48e4-9763-4d02984230d1
+	annotation PBI_ResultType = Table

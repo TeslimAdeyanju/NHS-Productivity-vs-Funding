@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "5b6b02937d7c4a27969b",
+  "position": {
+    "x": 800,
+    "y": 280,
+    "z": 11,
+    "height": 360,
+    "width": 450,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_trust_productivity"
+                    }
+                  },
+                  "Property": "resource_growth_group"
+                }
+              },
+              "queryRef": "vw_trust_productivity.resource_growth_group",
+              "nativeQueryRef": "Resource growth group"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "2026 27 August YTD Average Productivity"
+                }
+              },
+              "queryRef": "Measures.2026 27 August YTD Average Productivity",
+              "nativeQueryRef": "2026 27 August YTD Average Productivity"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

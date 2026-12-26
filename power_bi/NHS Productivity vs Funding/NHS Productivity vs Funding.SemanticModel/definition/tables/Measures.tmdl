@@ -1,0 +1,74 @@
+table Measures
+	lineageTag: dcbf5d33-87e0-4ff8-a095-6012c499225d
+
+	measure '2025 26 Final Revised Provider Count' = CALCULATE(DISTINCTCOUNT('vw_trust_productivity'[ods_code]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12)
+		formatString: #,0
+		lineageTag: ebc2bdd8-c0d5-40b0-b6e3-b7c1fe55d182
+
+	measure '2025 26 Final Revised Average Productivity' = CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 642ab780-cb00-4f5c-8866-446188f6b044
+
+	measure '2025 26 Final Revised Median Productivity' = CALCULATE(MEDIAN('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a4a0dab3-0fa3-4b67-b84d-f03205af912d
+
+	measure '2025 26 Final Revised Average Activity' = CALCULATE(AVERAGE('vw_trust_productivity'[activity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bc3eea65-f3ad-477e-bbe9-cb6ae90e91ec
+
+	measure '2025 26 Final Revised Average Resources' = CALCULATE(AVERAGE('vw_trust_productivity'[resource_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 76bff3e7-627c-4a41-b42c-7519c709edeb
+
+	measure '2025 26 Final Revised Productivity Group Gap' = CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12, 'vw_trust_productivity'[resource_growth_group] = "Lower resource growth") - CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised", 'vw_trust_productivity'[ytd_month_number] = 12, 'vw_trust_productivity'[resource_growth_group] = "Higher resource growth")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a17f8410-6003-4707-8df1-12bf54cb54f3
+
+	measure '2025 26 Final Revised Trend Productivity' = CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e3e71205-3def-46a0-a3ac-0ed980c1eef9
+
+	measure '2025 26 Final Revised Trend Activity' = CALCULATE(AVERAGE('vw_trust_productivity'[activity_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c2426ccb-9d47-4419-8b46-fbd8534e0f1d
+
+	measure '2025 26 Final Revised Trend Resources' = CALCULATE(AVERAGE('vw_trust_productivity'[resource_growth]), 'vw_trust_productivity'[release_id] = "2025_26_march_final_revised")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8912a761-b537-4239-b83e-c21fceca868e
+
+	measure '2026 27 August YTD Provider Count' = CALCULATE(DISTINCTCOUNT('vw_trust_productivity'[ods_code]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5)
+		formatString: #,0
+		lineageTag: 7c0e43b4-02b6-4eaa-8076-98b28bb2266e
+
+	measure '2026 27 August YTD Average Productivity' = CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 28d125de-5ea6-4fd0-b0d0-aa1841f48a51
+
+	measure '2026 27 August YTD Median Productivity' = CALCULATE(MEDIAN('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 07cbb6c6-4211-45bd-9adf-ff2b7293a5ee
+
+	measure '2026 27 August YTD Average Activity' = CALCULATE(AVERAGE('vw_trust_productivity'[activity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 920f060c-b955-4683-9fa2-290384fc8bd5
+
+	measure '2026 27 August YTD Average Resources' = CALCULATE(AVERAGE('vw_trust_productivity'[resource_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d3ef499d-9d68-406c-ae9d-8e25ff669023
+
+	measure '2026 27 August YTD Productivity Group Gap' = CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5, 'vw_trust_productivity'[resource_growth_group] = "Lower resource growth") - CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional", 'vw_trust_productivity'[ytd_month_number] = 5, 'vw_trust_productivity'[resource_growth_group] = "Higher resource growth")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3d20f60d-1243-4c73-ac75-f06d5f428f77
+
+	measure '2026 27 August YTD Trend Productivity' = CALCULATE(AVERAGE('vw_trust_productivity'[productivity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9ec0b966-edfa-4fa4-aeb5-f929cfafc3ef
+
+	measure '2026 27 August YTD Trend Activity' = CALCULATE(AVERAGE('vw_trust_productivity'[activity_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 011ab3ee-04df-4f60-830b-fd0f6ca1271f
+
+	measure '2026 27 August YTD Trend Resources' = CALCULATE(AVERAGE('vw_trust_productivity'[resource_growth]), 'vw_trust_productivity'[release_id] = "2026_27_august_provisional")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9d3207f6-09a0-41f3-957d-822ccc8a1760
