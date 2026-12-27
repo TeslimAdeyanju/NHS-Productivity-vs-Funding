@@ -19,6 +19,9 @@ REPORT, MODEL = PROJECT / f"{NAME}.Report", PROJECT / f"{NAME}.SemanticModel"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
 # Folder holding power_bi/data as Windows sees it. Editable in Desktop: Transform data > Edit parameters.
 DATA_FOLDER = r"\\Mac\Home\TeslimWorkSpace\PortfolioRepo\Teslim\p29_nhs_productivity_vs_funding\power_bi\data" + "\\"
+# Executive Summary grid: four equal columns, 10 px margins and 10 px gaps, filling the 1600 px page.
+GRID_W = 387.5
+GRID_X = [10 + i * (GRID_W + 10) for i in range(4)]
 BLUE, BRIGHT, ORANGE, GREEN, RED = "#003087", "#0072CE", "#ED8B00", "#009639", "#DA291C"
 
 
@@ -280,6 +283,11 @@ AXES = {"categoryAxis": [{"properties": {"show": lit(True), "showAxisTitle": lit
         "valueAxis": [{"properties": {"show": lit(True), "showAxisTitle": lit(False), "gridlineShow": lit(False), "labelDisplayUnits": lit(1)}}]}
 
 
+def span(first: int, last: int) -> tuple[float, float]:
+    """x position and width of a visual covering grid columns first to last (0 to 3)."""
+    return GRID_X[first], GRID_X[last] + GRID_W - GRID_X[first]
+
+
 class Page:
     def __init__(self, title: str):
         self.title, self.id, self.count = title, short("page", title), 0
@@ -316,7 +324,7 @@ class Page:
             "position": {"x": x, "y": y, "z": 1000 + self.count, "width": w, "height": h, "tabOrder": 1000 + self.count},
             "visual": visual, **extra})
 
-    def slicers(self, *fields):
+    def slicers(self, *fields, grid=False):
         labels = {"dim_release.release_label": "Release", "dim_trust.sector": "Sector", "dim_trust.trust_type": "Trust Type", "dim_trust.region": "Region"}
         for i, ref in enumerate(fields or labels):
             objects = {"data": [{"properties": {"mode": lit("Dropdown")}}],
@@ -327,12 +335,13 @@ class Page:
                 objects["general"] = [{"properties": {"filter": {"filter": {"Version": 2, "From": [{"Name": "d", "Entity": "dim_release", "Type": 0}],
                     "Where": [{"Condition": {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "release_label"}}],
                                                     "Values": [[lit(DEFAULT_RELEASE)["expr"]]]}}}]}}}}]
-            self.add("slicer", (10 + i * 230, 85, 220, 65), {"Values": [proj(ref, labels[ref])]}, objects,
+            x, w = span(i, i) if grid else (10 + i * 230, 220)
+            self.add("slicer", (x, 85, w, 65), {"Values": [proj(ref, labels[ref])]}, objects,
                      {"general": [{"properties": {"altText": lit(f"Slicer: {labels[ref]}. Applies to every page.")}}]},
                      {"syncGroup": {"groupName": labels[ref], "fieldChanges": True, "filterChanges": True}})
 
-    def card(self, slot, measure_name, label, alt, rag=False, y=165):
-        x, w = [(10, 380), (400, 380), (790, 380), (1180, 410)][slot]
+    def card(self, slot, measure_name, label, alt, rag=False, y=165, grid=False):
+        x, w = span(slot, slot) if grid else [(10, 380), (400, 380), (790, 380), (1180, 410)][slot]
         text, fill = ("[England Productivity RAG Text Colour]", "[England Productivity RAG Colour]") if rag else (BLUE, "#FFFFFF")
         self.add("cardVisual", (x, y, w, 130), {"Data": [proj(measure_name, label)]},
                  {"value": [{"properties": {"fontColor": colour(text), "fontSize": lit(22)}}],
@@ -381,21 +390,21 @@ def trio(pattern: str) -> list[tuple]:
 
 def build_report() -> None:
     pages = []
-    p = Page("Executive Summary"); pages.append(p); p.slicers()
-    p.card(0, "England Productivity Label", "England productivity growth (official)", "KPI card: England productivity growth against the 2% national target, coloured by status.", rag=True)
-    p.card(1, "England Activity Growth %", "England activity growth (official)", "KPI card: England cost-weighted activity growth.")
-    p.card(2, "England Resource Growth %", "England real-terms resource growth (official)", "KPI card: England real-terms resource growth.")
-    p.card(3, "Trusts Improved Label", "Trusts with rising productivity", "KPI card: number of trusts with rising productivity out of all trusts in the selection.")
-    p.chart("clusteredBarChart", (10, 310, 590, 320), "dim_trust.sector", [("Median Productivity Growth %", "Median productivity growth", BLUE)],
+    p = Page("Executive Summary"); pages.append(p); p.slicers(grid=True)
+    p.card(0, "England Productivity Label", "England productivity growth (official)", "KPI card: England productivity growth against the 2% national target, coloured by status.", rag=True, grid=True)
+    p.card(1, "England Activity Growth %", "England activity growth (official)", "KPI card: England cost-weighted activity growth.", grid=True)
+    p.card(2, "England Resource Growth %", "England real-terms resource growth (official)", "KPI card: England real-terms resource growth.", grid=True)
+    p.card(3, "Trusts Improved Label", "Trusts with rising productivity", "KPI card: number of trusts with rising productivity out of all trusts in the selection.", grid=True)
+    p.chart("clusteredBarChart", (GRID_X[0], 310, span(0, 1)[1], 320), "dim_trust.sector", [("Median Productivity Growth %", "Median productivity growth", BLUE)],
             "Median trust productivity growth by sector", "Bar chart: median trust productivity growth by sector.", ("Median Productivity Growth %", "Descending"))
-    p.add("donutChart", (610, 310, 390, 320), {"Y": [proj("Trusts Improved", "Improved"), proj("Trusts Flat or Falling", "Flat or falling")]},
+    p.add("donutChart", (GRID_X[3], 645, GRID_W, 245), {"Y": [proj("Trusts Improved", "Improved"), proj("Trusts Flat or Falling", "Flat or falling")]},
           {"legend": [{"properties": {"show": lit(True), "position": lit("Bottom")}}],
            "labels": [{"properties": {"show": lit(True), "labelStyle": lit("Data value, percent of total")}}],
            "dataPoint": [{"properties": {"fill": colour(c)}, "selector": {"metadata": f"_Measures.{m}"}} for m, c in (("Trusts Improved", GREEN), ("Trusts Flat or Falling", RED))]},
           frame("Donut chart: trusts with rising productivity versus flat or falling.", "Trusts improving versus not"))
-    p.chart("clusteredBarChart", (1010, 310, 580, 320), "dim_trust.region", [("Median Productivity Growth %", "Median productivity growth", BRIGHT)],
+    p.chart("clusteredBarChart", (GRID_X[2], 310, span(2, 3)[1], 320), "dim_trust.region", [("Median Productivity Growth %", "Median productivity growth", BRIGHT)],
             "Median trust productivity growth by region", "Bar chart: median trust productivity growth by region.", ("Median Productivity Growth %", "Descending"))
-    p.chart("lineChart", (10, 645, 1580, 245), "dim_month.month_label", trio("England {} Growth YTD %"),
+    p.chart("lineChart", (GRID_X[0], 645, span(0, 2)[1], 245), "dim_month.month_label", trio("England {} Growth YTD %"),
             "England year-to-date growth by month (cumulative)", "Line chart: England year-to-date activity, resource and productivity growth by month.", labels=False)
 
     p = Page("Productivity Drivers"); pages.append(p); p.slicers()
